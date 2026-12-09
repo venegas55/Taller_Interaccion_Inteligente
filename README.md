@@ -16,68 +16,103 @@
 - Editor de código (VS Code, PyCharm o IDLE) y terminal.
 
 ## Instalación
-Abre una terminal en la carpeta del taller.
+
+### Descargar el repositorio
+
+1. Abre una terminal.
+2. Si no tienes Git instalado, instálalo desde [git-scm.com](https://git-scm.com/downloads).
+3. Clona el repositorio:
+
+```bash
+git clone https://github.com/venegas55/Taller_Interaccion_Inteligente.git
+```
+
+4. Entra al directorio clonado:
+
+```bash
+cd Taller_Interaccion_Inteligente
+```
+
+Ejecuta los siguientes pasos desde ese directorio. En Windows, usa PowerShell.
 
 ### Windows
 
-1. Descarga e instala [Python 3.10.11 para Windows](https://www.python.org/downloads/release/python-31011/).
-2. Durante la instalación, selecciona **Add Python to PATH**.
-3. Abre PowerShell en la carpeta del repositorio y comprueba qué Python se ejecutará:
+1. Descarga e instala [Python 3.10.11 para Windows](https://www.python.org/downloads/release/python-31011/) con el instalador de 64 bits. Durante la instalación, selecciona **Add Python to PATH**.
+2. Comprueba qué instalación se usará:
 
 ```powershell
 where.exe python
 ```
 
-La primera ruta debe corresponder a Python 3.10 (`Python310\python.exe`).
+Si aparecen varias rutas, la primera debe corresponder a Python 3.10 (`Python310\python.exe`).
 
-4. Crea y activa el entorno virtual; instala los requerimientos:
+3. Crea y activa el entorno virtual; instala los requerimientos:
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip setuptools wheel
 python -m pip install -r requirements.txt
 ```
 
 ### macOS
 
-Si no tienes instalado Hombrew instalalo:
+1. Si no tienes Homebrew, instálalo desde una terminal:
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
-Es un manejador de paquetes para poder instalar diversas versiones de python y manejar sus requerimientos.
-Aquí está la URL si quieres saver más: https://brew.sh/es/
+
+2. Instala Python 3.10 y PortAudio:
 
 ```bash
+brew install python@3.10 portaudio
+```
 
-brew install python@3.10
+3. Comprueba la ruta de Python 3.10:
+
+```bash
+which python3.10
+```
+
+4. Crea y activa el entorno virtual; instala los requerimientos:
+
+```bash
 python3.10 -m venv .venv
 source .venv/bin/activate
-brew install portaudio
 python -m pip install --upgrade pip setuptools wheel
 python -m pip install -r requirements.txt
 ```
-En macOS concede permisos de Micrófono y Cámara a la terminal o IDE. Para PyAutoGUI, puede ser necesario autorizar Accesibilidad/Screen Recording según la versión de macOS.
+
+Concede permisos de Micrófono y Cámara a la terminal o IDE. Para PyAutoGUI, puede ser necesario autorizar Accesibilidad/Screen Recording según la versión de macOS.
 
 ### Ubuntu / Debian
+
+1. Abre una terminal e instala Python 3.10 y las dependencias del sistema:
+
 ```bash
 sudo apt update
-sudo apt install python3.10-venv portaudio19-dev python3-tk scrot
+sudo apt install python3.10 python3.10-venv portaudio19-dev python3-tk scrot
+```
+
+2. Comprueba la ruta de Python 3.10:
+
+```bash
+which python3.10
+```
+
+3. Crea y activa el entorno virtual; instala los requerimientos:
+
+```bash
 python3.10 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip setuptools wheel
 python -m pip install -r requirements.txt
 ```
-La disponibilidad de paquetes del sistema puede variar según la versión de la distribución.
-
-## Verificar instalación
-```bash
-python -c "import speech_recognition, pyaudio, pyttsx3, cv2, mediapipe, pyautogui; print('Bibliotecas listas')"
-```
+La disponibilidad de Python 3.10 en los repositorios del sistema puede variar según la versión de Ubuntu o Debian.
 
 ## Ejecutar
-Activa el entorno virtual antes de cada ejecución.
+Con el entorno virtual activado, ejecuta cada práctica desde la carpeta del repositorio.
 
 ```bash
 python voz.py
