@@ -37,22 +37,27 @@ Ejecuta los siguientes pasos desde ese directorio. En Windows, usa PowerShell.
 
 ### Windows
 
-1. Descarga e instala [Python 3.10.11 para Windows](https://www.python.org/downloads/release/python-31011/) con el instalador de 64 bits. Durante la instalación, selecciona **Add Python to PATH**.
-2. Comprueba qué instalación se usará:
+1. Si al intentar usar Python Windows abre Microsoft Store para instalar **Python Install Manager**, instálalo y sigue las indicaciones. Después, cierra y vuelve a abrir PowerShell. Si ya tienes el administrador, continúa con el paso siguiente.
+
+2. Instala Python 3.10 con el administrador:
 
 ```powershell
-where.exe python
+py install 3.10
 ```
 
-Si aparecen varias rutas, la primera debe corresponder a Python 3.10 (`Python310\python.exe`).
-
-3. Crea y activa el entorno virtual; instala los requerimientos:
+3. Comprueba que Python 3.10 está instalado:
 
 ```powershell
-python -m venv .venv
+py -3.10 --version
+```
+
+4. Crea y activa el entorno virtual; instala los requerimientos:
+
+```powershell
+py -3.10 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip setuptools wheel
-python -m pip install -r requirements.txt
+py -m pip install --upgrade pip setuptools wheel
+py -m pip install -r requirements.txt
 ```
 
 ### macOS
@@ -113,6 +118,15 @@ La disponibilidad de Python 3.10 en los repositorios del sistema puede variar se
 
 ## Ejecutar
 Con el entorno virtual activado, ejecuta cada práctica desde la carpeta del repositorio.
+
+En Windows:
+
+```powershell
+py voz.py
+py gestos.py
+```
+
+En macOS o Linux:
 
 ```bash
 python voz.py
