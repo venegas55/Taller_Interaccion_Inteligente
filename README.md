@@ -9,7 +9,7 @@
 
 ## Requerimientos
 - Computadora Windows 10/11, macOS o Linux de 64 bits.
-- **Python 3.10 recomendado** para mantener compatibilidad con MediaPipe 0.10.14.
+- **Python 3.10 de 64 bits** para mantener compatibilidad con MediaPipe 0.10.15. Python 3.10 terminó su soporte de seguridad el 1 de octubre de 2026; úsalo para este taller por compatibilidad, no para proyectos que requieran una versión con soporte vigente.
 - Micrófono y cámara web.
 - Conexión a Internet para el reconocimiento de voz con `recognize_google`.
 - Permisos del sistema operativo para micrófono, cámara y control de accesibilidad/automatización.
@@ -19,15 +19,24 @@
 Abre una terminal en la carpeta del taller.
 
 ### Windows
+
+1. Descarga e instala [Python 3.10.11 para Windows](https://www.python.org/downloads/release/python-31011/).
+2. Durante la instalación, selecciona **Add Python to PATH**.
+3. Abre PowerShell en la carpeta del repositorio y comprueba qué Python se ejecutará:
+
 ```powershell
-py -3.10 -m venv .venv
+where.exe python
+```
+
+La primera ruta debe corresponder a Python 3.10 (`Python310\python.exe`).
+
+4. Crea y activa el entorno virtual; instala los requerimientos:
+
+```powershell
+python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip setuptools wheel
 python -m pip install -r requirements.txt
-```
-Si PowerShell bloquea la activación, ejecuta la terminal CMD y usa:
-```bat
-.venv\Scripts\activate.bat
 ```
 
 ### macOS
