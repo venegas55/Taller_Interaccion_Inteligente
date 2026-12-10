@@ -2,6 +2,6 @@ SpeechRecognition==3.14.3
 PyAudio==0.2.14
 pyttsx3==2.99
 opencv-python==4.10.0.84
-mediapipe==0.10.15
+mediapipe==0.10.14
 pyautogui==0.9.54
 numpy<2
